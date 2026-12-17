@@ -15,12 +15,10 @@ size_t i;
 
 if (array == NULL || size < 2)
 return;
-
-do 
-{
+do {
 swapped = 0;
 for (i = 0; i < (size - 1); i++)
-{	
+{
 if (array[i] > array[i + 1])
 {
 tmp = array[i + 1];
