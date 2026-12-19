@@ -36,6 +36,7 @@ void lomuto(int *array, int lo, int hi, size_t size)
  * @array: pointer to the first element of the array
  * @lo: The lower bound of the current partition
  * @hi: The upper bound of the current partition
+ * @size: The total size of the array
  * Return: The index that seperates the next 2 partitions
  */
 int partition(int *array, int lo, int hi, size_t size)
