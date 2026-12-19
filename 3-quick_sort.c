@@ -26,8 +26,7 @@ void lomuto(int *array, int lo, int hi, size_t size)
 
 	if (lo >= hi || lo < 0)
 		return;
-	pivot_index = partition(array, lo, hi);
-	print_array(array, size);
+	pivot_index = partition(array, lo, hi, size);
 	lomuto(array, lo, pivot_index - 1, size);
 	lomuto(array, pivot_index + 1, hi, size);
 }
@@ -39,7 +38,7 @@ void lomuto(int *array, int lo, int hi, size_t size)
  * @hi: The upper bound of the current partition
  * Return: The index that seperates the next 2 partitions
  */
-int partition(int *array, int lo, int hi)
+int partition(int *array, int lo, int hi, size_t size)
 {
 	int pivot, i, j, temp;
 
@@ -53,6 +52,8 @@ int partition(int *array, int lo, int hi)
 			temp = *(array + i);
 			*(array + i) = *(array + j);
 			*(array + j) = temp;
+			if (i != j)
+				print_array(array, size);
 			i++;
 		}
 		j++;
@@ -60,5 +61,7 @@ int partition(int *array, int lo, int hi)
 	temp = *(array + i);
 	*(array + i) = *(array + hi);
 	*(array + hi) = temp;
+	if (i != hi)
+		print_array(array, size);
 	return (i);
 }
